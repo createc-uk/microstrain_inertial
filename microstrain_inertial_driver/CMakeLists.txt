@@ -50,6 +50,7 @@ if(NOT EXISTS "${COMMON_SRC_DIR}")
   )
 endif()
 
+<<<<<<< HEAD
 # Use Git to find the version
 set(DEFAULT_DRIVER_GIT_VERSION "unknown")
 if(NOT GIT_FOUND)
@@ -71,6 +72,15 @@ else()
     string(REGEX REPLACE "\n" "" DRIVER_GIT_VERSION "${DRIVER_GIT_VERSION}")
     message(STATUS "Microstrain Driver Version: ${DRIVER_GIT_VERSION}")
   endif()
+=======
+# Download and install MSCL
+include(${COMMON_DIR}/cmake/download_mscl.cmake)
+download_mscl(VERSION "67.1.0")
+
+# Default to C++14
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 14)
+>>>>>>> 94386f3 (Update mscl version to 67.1.0)
 endif()
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
